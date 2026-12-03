@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fête de l'assemblée — Organisation 23 Janvier</title>
+    <!-- Chargement de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chargement de la police Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- ==================== EN-TÊTE & BANDEAU HERO ==================== -->
+    <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-4 gap-3">
+                <!-- Titre et date -->
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-md shrink-0">
+                        <svg class="w-6 h-6 text-slate-900" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">Fête de l'assemblée</h1>
+                            <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30">
+                                Samedi 23 janvier
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-400">Espace centralisé de l'équipe d'organisation • 12h00 – 01h00</p>
+                    </div>
+                </div>
+
+                <!-- Recherche rapide + Compte à rebours -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                    <div class="relative flex-1 sm:w-64">
+                        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                        <input
+                            id="globalSearch"
+                            type="text"
+                            placeholder="Chercher un prénom, une équipe..."
+                            class="w-full pl-10 pr-9 py-2 text-sm bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition"
+                        >
+                        <button id="clearSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1" aria-label="Effacer la recherche">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+                        </button>
+                    </div>
+                    <div id="countdownBadge" class="flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs font-semibold text-amber-300 whitespace-nowrap">
+                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                        <span id="countdownText">Calcul en cours...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Barre de navigation par onglets -->
+            <nav class="flex items-center gap-1 overflow-x-auto pb-2 -mx-1 px-1" aria-label="Sections principales">
+                <button data-tab="overview" class="tab-btn px-3.5 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 bg-amber-400 text-slate-900">
+                    <span>Vue d'ensemble</span>
+                </button>
+                <button data-tab="schedule" class="tab-btn px-3.5 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 text-slate-300 hover:bg-slate-800 hover:text-white">
+                    <span>Déroulé</span>
+                </button>
+                <button data-tab="teams" class="tab-btn px-3.5 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 text-slate-300 hover:bg-slate-800 hover:text-white">
+                    <span>Équipes & Consignes</span>
+                    <span id="navVacantBadge" class="px-1.5 py-0.5 text-[11px] rounded-full bg-rose-500/20 text-rose-300 font-bold"></span>
+                </button>
+                <button data-tab="food" class="tab-btn px-3.5 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 text-slate-300 hover:bg-slate-800 hover:text-white">
+                    <span>Repas & Boissons</span>
+                </button>
+                <button data-tab="entertainment" class="tab-btn px-3.5 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 text-slate-300 hover:bg-slate-800 hover:text-white">
+                    <span>Animations & Couleurs</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== CONTENU PRINCIPAL ==================== -->
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 space-y-6">
+
+        <!-- Bannière de résultats de recherche globale (affichée uniquement si recherche active) -->
+        <section id="searchResultsSection" class="hidden bg-white rounded-2xl border border-amber-200 shadow-sm p-5">
+            <div class="flex items-center justify-between gap-4 mb-4">
+                <div>
+                    <h2 class="text-base font-bold text-slate-900">Résultats pour « <span id="searchQueryLabel" class="text-amber-600"></span> »</h2>
+                    <p id="searchCountLabel" class="text-xs text-slate-500"></p>
+                </div>
+                <button id="closeSearchResults" class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                    Fermer la recherche
+                </button>
+            </div>
+            <div id="searchResultsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- ==================== ONGLET 1 : VUE D'ENSEMBLE ==================== -->
+        <div id="tab-overview" class="tab-panel space-y-6">
+            <!-- Cartes KPI synthétiques -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Horaires fête</span>
+                        <span class="p-2 rounded-xl bg-indigo-50 text-indigo-600">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </span>
+                    </div>
+                    <p class="text-2xl font-extrabold text-slate-900">12h00 – 01h00</p>
+                    <p class="text-xs text-slate-500 mt-1">Samedi 23 janvier</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">États des lieux</span>
+                        <span class="p-2 rounded-xl bg-emerald-50 text-emerald-600">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path></svg>
+                        </span>
+                    </div>
+                    <p class="text-lg font-extrabold text-slate-900">Entrée : Sam. 9h00</p>
+                    <p class="text-sm font-semibold text-slate-600 mt-0.5">Sortie : Dim. 8h00</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Équipes à compléter</span>
+                        <span class="p-2 rounded-xl bg-rose-50 text-rose-600">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        </span>
+                    </div>
+                    <p class="text-2xl font-extrabold text-slate-900"><span id="kpiVacantCount">7</span> <span class="text-sm font-medium text-slate-500">responsables</span></p>
+                    <button onclick="switchTab('teams', 'vacant')" class="text-xs font-semibold text-rose-600 hover:text-rose-700 mt-1 inline-flex items-center gap-1">
+                        Voir les postes vacants →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Informations pratiques détaillées -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                        <span class="w-2 h-6 rounded-full bg-amber-400"></span>
+                        1. Informations pratiques
+                    </h2>
+                    <button onclick="copySummary()" class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        Copier le mémo
+                    </button>
+                </div>
+                <div class="divide-y divide-slate-100">
+                    <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                        <span class="text-sm font-medium text-slate-500">Date de l'événement</span>
+                        <span class="text-sm font-bold text-slate-900">Samedi 23 janvier</span>
+                    </div>
+                    <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                        <span class="text-sm font-medium text-slate-500">Horaires de la fête</span>
+                        <span class="text-sm font-bold text-slate-900">De 12h00 à 01h00</span>
+                    </div>
+                    <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                        <span class="text-sm font-medium text-slate-500">État des lieux d'entrée</span>
+                        <span class="text-sm font-bold text-emerald-700">Samedi à 9h00</span>
+                    </div>
+                    <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                        <span class="text-sm font-medium text-slate-500">État des lieux de sortie</span>
+                        <span class="text-sm font-bold text-indigo-700">Dimanche à 8h00</span>
+                    </div>
+                    <div class="py-3 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1">
+                        <span class="text-sm font-medium text-slate-500">Parking</span>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 w-fit">
+                            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                            Disponibilité à vérifier
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Raccourcis rapides vers les autres sections -->
+                <div class="mt-6 pt-5 border-t border-slate-100 grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <button onclick="switchTab('schedule')" class="p-3 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-300 text-left transition group">
+                        <p class="text-xs font-semibold text-slate-500 group-hover:text-amber-700">Programme</p>
+                        <p class="text-sm font-bold text-slate-900 mt-0.5">7 étapes →</p>
+                    </button>
+                    <button onclick="switchTab('teams')" class="p-3 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-300 text-left transition group">
+                        <p class="text-xs font-semibold text-slate-500 group-hover:text-amber-700">Organisation</p>
+                        <p class="text-sm font-bold text-slate-900 mt-0.5">11 équipes →</p>
+                    </button>
+                    <button onclick="switchTab('food')" class="p-3 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-300 text-left transition group">
+                        <p class="text-xs font-semibold text-slate-500 group-hover:text-amber-700">Logistique</p>
+                        <p class="text-sm font-bold text-slate-900 mt-0.5">~120 portions →</p>
+                    </button>
+                    <button onclick="switchTab('entertainment')" class="p-3 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-300 text-left transition group">
+                        <p class="text-xs font-semibold text-slate-500 group-hover:text-amber-700">Groupes</p>
+                        <p class="text-sm font-bold text-slate-900 mt-0.5">7 couleurs →</p>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== ONGLET 2 : DÉROULÉ DE LA JOURNÉE ==================== -->
+        <div id="tab-schedule" class="tab-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-xl font-extrabold text-slate-900">2. Déroulé de la journée</h2>
+                    <p class="text-sm text-slate-500">Chronologie complète du samedi 23 janvier (incluant états des lieux).</p>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button onclick="filterSchedule('all')" data-sch-filter="all" class="sch-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white transition">Tout</button>
+                    <button onclick="filterSchedule('confirmed')" data-sch-filter="confirmed" class="sch-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 transition">Confirmé</button>
+                    <button onclick="filterSchedule('pending')" data-sch-filter="pending" class="sch-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 transition">À confirmer / caler</button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7">
+                <div id="scheduleTimeline" class="relative border-l-2 border-slate-200 ml-3 sm:ml-4 space-y-6"></div>
+            </div>
+        </div>
+
+        <!-- ==================== ONGLET 3 : ÉQUIPES & CONSIGNES ==================== -->
+        <div id="tab-teams" class="tab-panel hidden space-y-5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl font-extrabold text-slate-900">Répartition des équipes & Consignes</h2>
+                    <p class="text-sm text-slate-500">Retrouvez les responsables, les membres et les directives de chaque pôle.</p>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button onclick="filterTeams('all')" data-team-filter="all" class="team-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white transition">Toutes (11)</button>
+                    <button onclick="filterTeams('vacant')" data-team-filter="vacant" class="team-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 transition">Postes à pourvoir</button>
+                    <button onclick="filterTeams('instructions')" data-team-filter="instructions" class="team-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 transition">Consignes à préciser</button>
+                </div>
+            </div>
+
+            <!-- Alerte globale sur les instructions à préciser -->
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start gap-3">
+                <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <div class="text-sm text-amber-900">
+                    <span class="font-bold">Instructions détaillées à rédiger :</span>
+                    Les consignes précises restent à définir pour les pôles <span class="font-semibold">Nourriture, Boissons, Déco (et ustensiles), Jeux et Alcool</span>. Vous pouvez cliquer sur « Modifier » sur chaque carte pour mettre à jour les membres ou les consignes pendant vos réunions.
+                </div>
+            </div>
+
+            <!-- Grille des équipes -->
+            <div id="teamsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- ==================== ONGLET 4 : REPAS & BOISSONS ==================== -->
+        <div id="tab-food" class="tab-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-xl font-extrabold text-slate-900">3. Repas et boissons (Prévisions)</h2>
+                    <p class="text-sm text-slate-500">Quantités prévues pour l'ensemble de la fête (base ~120 personnes : 20 plats × 6 pers.).</p>
+                </div>
+                <div class="px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+                    Suivi logistique : <span id="foodCheckedCount">0</span> / 5 postes prêts
+                </div>
+            </div>
+
+            <div id="foodGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- ==================== ONGLET 5 : ANIMATIONS, MUSIQUE & COULEURS ==================== -->
+        <div id="tab-entertainment" class="tab-panel hidden space-y-6">
+            <div>
+                <h2 class="text-xl font-extrabold text-slate-900">4. Animation, musique & Couleurs des groupes</h2>
+                <p class="text-sm text-slate-500">Intervenants, idées d'animations et attribution des couleurs par groupe de pred.</p>
+            </div>
+
+            <!-- Cartes Animation / DJ / Média -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                    <span class="inline-block px-2.5 py-1 rounded-lg bg-violet-100 text-violet-700 text-xs font-bold mb-3">Animation</span>
+                    <h3 class="text-lg font-bold text-slate-900">Jesse & Ronny</h3>
+                    <p class="text-sm text-slate-600 mt-1">En charge de la session Jeux et animations à partir de 15h00.</p>
+                </div>
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="inline-block px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">DJ (Prestataire extérieur)</span>
+                        <span class="text-xs font-semibold text-amber-600">À confirmer</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">Lionel</h3>
+                    <p class="text-sm text-slate-600 mt-1">Contact et modalités à voir avec <span class="font-semibold text-slate-800">Junias</span> (créneau danse prévu à 18h00).</p>
+                </div>
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                    <span class="inline-block px-2.5 py-1 rounded-lg bg-sky-100 text-sky-700 text-xs font-bold mb-3">Média</span>
+                    <h3 class="text-lg font-bold text-slate-900">Matthias</h3>
+                    <p class="text-sm text-slate-600 mt-1">Collecter les photos et vidéos existantes, et en réaliser en amont jusqu'au jour de la fête.</p>
+                </div>
+            </div>
+
+            <!-- Idées d'animations -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                <h3 class="text-base font-bold text-slate-900 mb-4">Idées d'animations et de thèmes retenues</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
+                        <span class="text-xl">🎨</span>
+                        <div>
+                            <p class="font-bold text-sm text-slate-900">Thème couleur par groupe de pred</p>
+                            <p class="text-xs text-slate-500 mt-0.5">Chaque groupe porte sa couleur attribuée ci-dessous.</p>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
+                        <span class="text-xl">⚡</span>
+                        <div>
+                            <p class="font-bold text-sm text-slate-900">Jeu « Image seconde »</p>
+                            <p class="text-xs text-slate-500 mt-0.5">Animation dynamique prévue pour le créneau jeux.</p>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
+                        <span class="text-xl">🌟</span>
+                        <div>
+                            <p class="font-bold text-sm text-slate-900">Spectacle des petits</p>
+                            <p class="text-xs text-amber-600 font-medium mt-0.5">À prévoir et intégrer au programme.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attribution interactive des couleurs -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">8. Attribution des couleurs par groupe de pred</h3>
+                        <p class="text-xs text-slate-500">Cliquez sur une pastille pour attribuer une couleur à chaque groupe.</p>
+                    </div>
+                    <button onclick="randomizeColors()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition self-start sm:self-auto">
+                        Attribuer automatiquement
+                    </button>
+                </div>
+                <div id="colorGroupsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ==================== PIED DE PAGE ==================== -->
+    <footer class="border-t border-slate-200 bg-white mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <p>Feuille de route interactive — Fête de l'assemblée (23 janvier)</p>
+            <div class="flex items-center gap-3">
+                <button onclick="copySummary()" class="hover:text-slate-800 font-medium underline">Copier le récapitulatif</button>
+                <span>•</span>
+                <button onclick="window.print()" class="hover:text-slate-800 font-medium underline">Imprimer la page</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODALE D'ÉDITION D'ÉQUIPE ==================== -->
+    <div id="teamModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 id="modalTeamTitle" class="text-lg font-extrabold text-slate-900">Modifier l'équipe</h3>
+                <button onclick="closeTeamModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <form id="teamEditForm" class="space-y-4">
+                <input type="hidden" id="editTeamId">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Responsable</label>
+                    <input id="editTeamLead" type="text" placeholder="Ex : Prénom Nom (ou À définir)" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Membres (séparés par des virgules)</label>
+                    <input id="editTeamMembers" type="text" placeholder="Ex : Sabi, Victoria, Matthieu" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Consignes du pôle</label>
+                    <textarea id="editTeamInstructions" rows="3" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-400"></textarea>
+                </div>
+                <div class="flex items-center justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeTeamModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Annuler</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold bg-amber-400 hover:bg-amber-500 text-slate-900 transition">Enregistrer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== NOTIFICATION TOAST ==================== -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white text-sm font-semibold px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span id="toastMessage">Action enregistrée</span>
+        </div>
+    </div>
+
+    <!-- ==================== LOGIQUE JAVASCRIPT ==================== -->
+    <script>
+        // =========================================================================
+        // 1. DONNÉES CENTRALISÉES (issues de Fete_de_l_assemblee_Organisation.docx)
+        // =========================================================================
+
+        const scheduleData = [
+            {
+                time: "09h00",
+                day: "Samedi",
+                title: "État des lieux d'entrée",
+                owner: "Équipe organisation",
+                notes: "Ouverture de la salle et préparation générale.",
+                status: "confirmed"
+            },
+            {
+                time: "12h00",
+                day: "Samedi",
+                title: "Arrivée des participants",
+                owner: "Accueil général",
+                notes: "Ouverture officielle de la fête (fin prévue à 01h00).",
+                status: "confirmed"
+            },
+            {
+                time: "13h00",
+                day: "Samedi",
+                title: "Prière",
+                owner: "Nathan (à confirmer)",
+                notes: "Confirmer le créneau avec Nathan.",
+                status: "pending"
+            },
+            {
+                time: "13h00",
+                day: "Samedi",
+                title: "Début du repas",
+                owner: "Équipes Nourriture & Boissons",
+                notes: "Apéritif (chips + punch) et 20 plats principaux (pour 6 pers. chacun).",
+                status: "confirmed"
+            },
+            {
+                time: "15h00",
+                day: "Samedi",
+                title: "Jeux et animations",
+                owner: "Jesse & Ronny",
+                notes: "Jeu « Image seconde », thème couleur par groupe de pred.",
+                status: "confirmed"
+            },
+            {
+                time: "17h00",
+                day: "Samedi",
+                title: "Café et collation",
+                owner: "Équipes Dessert & Boissons",
+                notes: "Service des 15 desserts et boissons chaudes / fraîches.",
+                status: "confirmed"
+            },
+            {
+                time: "18h00",
+                day: "Samedi",
+                title: "Danse",
+                owner: "DJ Lionel (voir avec Junias)",
+                notes: "Créneau danse à confirmer avec le DJ prestataire extérieur.",
+                status: "pending"
+            },
+            {
+                time: "À définir",
+                day: "Samedi",
+                title: "Spectacle des petits",
+                owner: "À prévoir",
+                notes: "À prévoir et intégrer au programme de la journée.",
+                status: "pending"
+            },
+            {
+                time: "01h00",
+                day: "Dimanche",
+                title: "Fin de l'événement",
+                owner: "Toutes les équipes",
+                notes: "Clôture de la soirée et rangement / ménage.",
+                status: "confirmed"
+            },
+            {
+                time: "08h00",
+                day: "Dimanche",
+                title: "État des lieux de sortie",
+                owner: "Équipe organisation & Ménage",
+                notes: "Vérification finale et remise des clés.",
+                status: "confirmed"
+            }
+        ];
+
+        const teamsData = [
+            {
+                id: "deco",
+                name: "Déco (et ustensiles)",
+                lead: "Noémie Ganancia",
+                members: ["Sabi", "Tatiana", "Victoria", "Maryse", "Audrey"],
+                instructions: "Consignes détaillées à préciser pour le pôle Déco (et ustensiles).",
+                needsInstructions: true
+            },
+            {
+                id: "parking",
+                name: "Parking",
+                lead: "À définir",
+                members: [],
+                instructions: "Monter une équipe dédiée pour vérifier les voitures toutes les heures. Disponibilité du parking à vérifier.",
+                needsInstructions: false
+            },
+            {
+                id: "securite",
+                name: "Sécurité",
+                lead: "À définir",
+                members: ["Matthieu"],
+                instructions: "Veiller à ce que les extérieurs et les portes de sortie (issues de secours) ne soient pas encombrés.",
+                needsInstructions: false
+            },
+            {
+                id: "menage",
+                name: "Ménage",
+                lead: "À définir",
+                members: ["Laura Picard", "Jasmine Broby"],
+                instructions: "Acheter les produits ménagers et les sacs poubelle ; monter une équipe pour assurer le ménage pendant et après la fête.",
+                needsInstructions: false
+            },
+            {
+                id: "nourriture",
+                name: "Nourriture",
+                lead: "À définir",
+                members: ["Victoria", "Sabi"],
+                instructions: "Consignes détaillées à préciser pour le service nourriture (apéritif + 20 plats pour 6 pers.).",
+                needsInstructions: true
+            },
+            {
+                id: "dessert",
+                name: "Dessert",
+                lead: "À définir",
+                members: ["Véronique Pierre"],
+                instructions: "Gestion des 15 desserts et participation au service café/collation à 17h00.",
+                needsInstructions: false
+            },
+            {
+                id: "boissons",
+                name: "Boissons",
+                lead: "À définir",
+                members: ["Véronique Laussu"],
+                instructions: "Consignes détaillées à préciser pour le pôle boissons (20 packs d'eau, 40 jus, 20 vins, punch, café).",
+                needsInstructions: true
+            },
+            {
+                id: "alcool",
+                name: "Surveillance alcool",
+                lead: "Tony Rouland",
+                members: ["Jean-Jacques", "Arthur"],
+                instructions: "Consignes détaillées à préciser pour le pôle Alcool et le suivi de la consommation.",
+                needsInstructions: true
+            },
+            {
+                id: "vestiaire",
+                name: "Vestiaire",
+                lead: "À définir",
+                members: [],
+                instructions: "Accueil et gestion des manteaux / effets personnels des participants. Équipe complète à constituer.",
+                needsInstructions: false
+            },
+            {
+                id: "media",
+                name: "Média",
+                lead: "Matthias",
+                members: [],
+                instructions: "Collecter les photos et vidéos existantes et en réaliser en amont jusqu'au jour de la fête.",
+                needsInstructions: false
+            },
+            {
+                id: "animation",
+                name: "Animation",
+                lead: "Jesse, Ronny",
+                members: [],
+                instructions: "Consignes détaillées à préciser pour les jeux (Jeu « Image seconde », thème couleur, spectacle des petits).",
+                needsInstructions: true
+            }
+        ];
+
+        const foodData = [
+            {
+                id: "aperitif",
+                category: "Apéritif",
+                icon: "🥨",
+                details: "20 paquets de chips (ou autres) + préparation d'un punch",
+                team: "Nourriture & Boissons",
+                ready: false
+            },
+            {
+                id: "plats",
+                category: "Plats principaux",
+                icon: "🍽️",
+                details: "20 plats prévus pour 6 personnes chacun (≈ 120 parts)",
+                team: "Nourriture",
+                ready: false
+            },
+            {
+                id: "desserts",
+                category: "Desserts",
+                icon: "🍰",
+                details: "15 desserts (servis pour le repas et/ou la collation de 17h00)",
+                team: "Dessert",
+                ready: false
+            },
+            {
+                id: "softs",
+                category: "Boissons sans alcool",
+                icon: "🧃",
+                details: "20 packs d'eau + 40 bouteilles de jus",
+                team: "Boissons",
+                ready: false
+            },
+            {
+                id: "vins",
+                category: "Vins",
+                icon: "🍷",
+                details: "10 bouteilles de vin rouge + 10 bouteilles de vin rosé",
+                team: "Boissons & Surveillance alcool",
+                ready: false
+            }
+        ];
+
+        const colorPalette = [
+            { name: "Rouge", bg: "bg-red-500", ring: "ring-red-300", light: "bg-red-50 text-red-700 border-red-200" },
+            { name: "Bleu", bg: "bg-blue-500", ring: "ring-blue-300", light: "bg-blue-50 text-blue-700 border-blue-200" },
+            { name: "Vert", bg: "bg-emerald-500", ring: "ring-emerald-300", light: "bg-emerald-50 text-emerald-700 border-emerald-200" },
+            { name: "Jaune", bg: "bg-amber-400", ring: "ring-amber-300", light: "bg-amber-50 text-amber-800 border-amber-200" },
+            { name: "Violet", bg: "bg-violet-500", ring: "ring-violet-300", light: "bg-violet-50 text-violet-700 border-violet-200" },
+            { name: "Orange", bg: "bg-orange-500", ring: "ring-orange-300", light: "bg-orange-50 text-orange-700 border-orange-200" },
+            { name: "Rose", bg: "bg-pink-500", ring: "ring-pink-300", light: "bg-pink-50 text-pink-700 border-pink-200" },
+            { name: "Turquoise", bg: "bg-cyan-500", ring: "ring-cyan-300", light: "bg-cyan-50 text-cyan-700 border-cyan-200" }
+        ];
+
+        const predGroups = [
+            { id: "mont-dest", name: "Mont d’est", colorIndex: null },
+            { id: "la-varenne", name: "La Varenne", colorIndex: null },
+            { id: "centre-ville", name: "Centre-ville", colorIndex: null },
+            { id: "rive-charmante", name: "Rive charmante", colorIndex: null },
+            { id: "les-coteaux", name: "Les coteaux", colorIndex: null },
+            { id: "champ-sur-marne", name: "Champ-sur-Marne", colorIndex: null },
+            { id: "gournay-sur-marne", name: "Gournay-sur-Marne", colorIndex: null }
+        ];
+
+        // État des filtres actifs
+        let currentScheduleFilter = "all";
+        let currentTeamFilter = "all";
+
+        // =========================================================================
+        // 2. NAVIGATION & COMPTE À REBOURS
+        // =========================================================================
+
+        function switchTab(tabName, optionalFilter = null) {
+            // Masquer tous les panneaux
+            document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
+            const activePanel = document.getElementById(`tab-${tabName}`);
+            if (activePanel) activePanel.classList.remove('hidden');
+
+            // Mettre à jour le style des boutons de navigation
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                const isTarget = btn.dataset.tab === tabName;
+                if (isTarget) {
+                    btn.classList.add('bg-amber-400', 'text-slate-900');
+                    btn.classList.remove('text-slate-300', 'hover:bg-slate-800', 'hover:text-white');
+                } else {
+                    btn.classList.remove('bg-amber-400', 'text-slate-900');
+                    btn.classList.add('text-slate-300', 'hover:bg-slate-800', 'hover:text-white');
+                }
+            });
+
+            // Appliquer un filtre si demandé (ex: depuis le KPI "postes vacants")
+            if (tabName === 'teams' && optionalFilter) {
+                filterTeams(optionalFilter);
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateCountdown() {
+            const now = new Date();
+            // Calculer le prochain 23 janvier à 12h00
+            let targetYear = now.getFullYear();
+            let targetDate = new Date(targetYear, 0, 23, 12, 0, 0);
+            if (now > targetDate) {
+                targetDate = new Date(targetYear + 1, 0, 23, 12, 0, 0);
+            }
+
+            const diffMs = targetDate - now;
+            const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diffMs / (1000 * 60 * 60)) % 24);
+            const countdownEl = document.getElementById('countdownText');
+
+            if (days > 0) {
+                countdownEl.textContent = `J-${days} (${hours}h)`;
+            } else if (hours > 0) {
+                countdownEl.textContent = `C'est aujourd'hui ! Dans ${hours}h`;
+            } else {
+                countdownEl.textContent = `Événement en cours !`;
+            }
+        }
+
+        // =========================================================================
+        // 3. RENDU DES SECTIONS
+        // =========================================================================
+
+        function renderSchedule() {
+            const container = document.getElementById('scheduleTimeline');
+            const filtered = scheduleData.filter(item => {
+                if (currentScheduleFilter === 'all') return true;
+                return item.status === currentScheduleFilter;
+            });
+
+            container.innerHTML = filtered.map(item => {
+                const isPending = item.status === 'pending';
+                const dotColor = isPending ? 'bg-amber-400 ring-amber-100' : 'bg-emerald-500 ring-emerald-100';
+                const badge = isPending
+                    ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">À confirmer / caler</span>`
+                    : `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700">Confirmé</span>`;
+
+                return `
+                    <div class="relative pl-6 sm:pl-8">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full ${dotColor} ring-4"></span>
+                        <div class="bg-slate-50 hover:bg-white border border-slate-200 rounded-2xl p-4 transition shadow-sm">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">${item.time}</span>
+                                    <span class="text-xs font-semibold uppercase tracking-wide text-slate-400">${item.day}</span>
+                                </div>
+                                ${badge}
+                            </div>
+                            <h3 class="text-base font-bold text-slate-900">${item.title}</h3>
+                            <p class="text-sm font-medium text-indigo-700 mt-0.5">Responsable : ${item.owner}</p>
+                            <p class="text-xs text-slate-600 mt-1">${item.notes}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function filterSchedule(filterType) {
+            currentScheduleFilter = filterType;
+            document.querySelectorAll('.sch-filter-btn').forEach(btn => {
+                const active = btn.dataset.schFilter === filterType;
+                btn.className = active
+                    ? 'sch-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white transition'
+                    : 'sch-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 transition';
+            });
+            renderSchedule();
+        }
+
+        function renderTeams() {
+            const grid = document.getElementById('teamsGrid');
+            const vacantCount = teamsData.filter(t => t.lead.toLowerCase().includes('définir') || t.members.length === 0 && (t.id === 'parking' || t.id === 'vestiaire')).length;
+            const leadVacantCount = teamsData.filter(t => t.lead.toLowerCase().includes('définir')).length;
+
+            // Mise à jour des badges KPI et Nav
+            document.getElementById('kpiVacantCount').textContent = leadVacantCount;
+            document.getElementById('navVacantBadge').textContent = leadVacantCount > 0 ? `${leadVacantCount} à pourvoir` : 'Complet';
+
+            const filtered = teamsData.filter(team => {
+                if (currentTeamFilter === 'vacant') {
+                    return team.lead.toLowerCase().includes('définir') || (team.members.length === 0 && ['parking', 'vestiaire'].includes(team.id));
+                }
+                if (currentTeamFilter === 'instructions') {
+                    return team.needsInstructions;
+                }
+                return true;
+            });
+
+            grid.innerHTML = filtered.map(team => {
+                const isLeadVacant = team.lead.toLowerCase().includes('définir');
+                const membersHtml = team.members.length > 0
+                    ? team.members.map(m => `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">${m}</span>`).join('')
+                    : `<span class="text-xs italic text-slate-400">${['media', 'animation'].includes(team.id) ? 'Pas de membres additionnels' : 'Aucun membre assigné'}</span>`;
+
+                return `
+                    <div class="bg-white rounded-2xl border ${isLeadVacant ? 'border-rose-200' : 'border-slate-200'} shadow-sm p-5 flex flex-col justify-between gap-4 hover:shadow-md transition">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-3">
+                                <h3 class="text-base font-extrabold text-slate-900">${team.name}</h3>
+                                <button onclick="openTeamModal('${team.id}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-600 transition">
+                                    Modifier
+                                </button>
+                            </div>
+
+                            <!-- Responsable -->
+                            <div class="mb-3">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Responsable</p>
+                                ${isLeadVacant
+                                    ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">⚠️ À définir</span>`
+                                    : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">✓ ${team.lead}</span>`
+                                }
+                            </div>
+
+                            <!-- Membres -->
+                            <div class="mb-3">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Membres</p>
+                                <div class="flex flex-wrap gap-1.5">${membersHtml}</div>
+                            </div>
+                        </div>
+
+                        <!-- Consignes -->
+                        <div class="pt-3 border-t border-slate-100">
+                            <div class="flex items-center justify-between mb-1">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Consignes</p>
+                                ${team.needsInstructions ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">À préciser</span>` : ''}
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">${team.instructions}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function filterTeams(filterType) {
+            currentTeamFilter = filterType;
+            document.querySelectorAll('.team-filter-btn').forEach(btn => {
+                const active = btn.dataset.teamFilter === filterType;
+                btn.className = active
+                    ? 'team-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white transition'
+                    : 'team-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 transition';
+            });
+            renderTeams();
+        }
+
+        function renderFood() {
+            const grid = document.getElementById('foodGrid');
+            const readyCount = foodData.filter(f => f.ready).length;
+            document.getElementById('foodCheckedCount').textContent = readyCount;
+
+            grid.innerHTML = foodData.map(item => `
+                <div class="bg-white rounded-2xl border ${item.ready ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200'} shadow-sm p-5 flex flex-col justify-between gap-4 transition">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-2xl">${item.icon}</span>
+                            <button onclick="toggleFoodReady('${item.id}')" class="px-3 py-1 rounded-full text-xs font-bold transition ${item.ready ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+                                ${item.ready ? '✓ Prêt / Validé' : 'Marquer prêt'}
+                            </button>
+                        </div>
+                        <h3 class="text-base font-extrabold text-slate-900">${item.category}</h3>
+                        <p class="text-sm text-slate-700 font-medium mt-1.5">${item.details}</p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 text-xs text-slate-500">
+                        Pôle concerné : <span class="font-semibold text-slate-700">${item.team}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleFoodReady(id) {
+            const item = foodData.find(f => f.id === id);
+            if (item) {
+                item.ready = !item.ready;
+                renderFood();
+                showToast(item.ready ? `${item.category} marqué comme prêt` : `${item.category} remis en préparation`);
+            }
+        }
+
+        function renderColorGroups() {
+            const grid = document.getElementById('colorGroupsGrid');
+            grid.innerHTML = predGroups.map(group => {
+                const selectedColor = group.colorIndex !== null ? colorPalette[group.colorIndex] : null;
+                const badgeHtml = selectedColor
+                    ? `<span class="px-2.5 py-1 rounded-lg text-xs font-bold border ${selectedColor.light}">${selectedColor.name}</span>`
+                    : `<span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-500">Non attribuée</span>`;
+
+                const swatches = colorPalette.map((col, idx) => {
+                    const isSelected = group.colorIndex === idx;
+                    return `
+                        <button
+                            onclick="setGroupColor('${group.id}', ${idx})"
+                            title="${col.name}"
+                            aria-label="Choisir ${col.name} pour ${group.name}"
+                            class="w-6 h-6 rounded-full ${col.bg} transition transform hover:scale-110 ${isSelected ? `ring-4 ${col.ring} scale-110` : 'opacity-80 hover:opacity-100'}"
+                        ></button>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col gap-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-sm text-slate-900">${group.name}</span>
+                            ${badgeHtml}
+                        </div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            ${swatches}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function setGroupColor(groupId, colorIdx) {
+            const group = predGroups.find(g => g.id === groupId);
+            if (group) {
+                group.colorIndex = group.colorIndex === colorIdx ? null : colorIdx;
+                renderColorGroups();
+                if (group.colorIndex !== null) {
+                    showToast(`${group.name} → Couleur ${colorPalette[colorIdx].name}`);
+                }
+            }
+        }
+
+        function randomizeColors() {
+            predGroups.forEach((group, index) => {
+                group.colorIndex = index % colorPalette.length;
+            });
+            renderColorGroups();
+            showToast("Couleurs attribuées aux 7 groupes de pred");
+        }
+
+        // =========================================================================
+        // 4. RECHERCHE GLOBALE INSTANTANÉE
+        // =========================================================================
+
+        function handleGlobalSearch(query) {
+            const q = query.trim().toLowerCase();
+            const resultsSection = document.getElementById('searchResultsSection');
+            const clearBtn = document.getElementById('clearSearchBtn');
+
+            if (!q) {
+                resultsSection.classList.add('hidden');
+                clearBtn.classList.add('hidden');
+                return;
+            }
+
+            clearBtn.classList.remove('hidden');
+            resultsSection.classList.remove('hidden');
+            document.getElementById('searchQueryLabel').textContent = query.trim();
+
+            const matches = [];
+
+            // Recherche dans les équipes
+            teamsData.forEach(team => {
+                const haystack = `${team.name} ${team.lead} ${team.members.join(' ')} ${team.instructions}`.toLowerCase();
+                if (haystack.includes(q)) {
+                    matches.push({
+                        badge: "Équipe",
+                        badgeClass: "bg-indigo-100 text-indigo-700",
+                        title: team.name,
+                        subtitle: `Resp : ${team.lead} ${team.members.length ? '• Membres : ' + team.members.join(', ') : ''}`,
+                        desc: team.instructions,
+                        action: () => { clearSearch(); switchTab('teams'); }
+                    });
+                }
+            });
+
+            // Recherche dans le déroulé
+            scheduleData.forEach(item => {
+                const haystack = `${item.time} ${item.title} ${item.owner} ${item.notes}`.toLowerCase();
+                if (haystack.includes(q)) {
+                    matches.push({
+                        badge: `Déroulé • ${item.time}`,
+                        badgeClass: "bg-amber-100 text-amber-800",
+                        title: item.title,
+                        subtitle: `Responsable : ${item.owner}`,
+                        desc: item.notes,
+                        action: () => { clearSearch(); switchTab('schedule'); }
+                    });
+                }
+            });
+
+            // Recherche dans les repas/boissons
+            foodData.forEach(item => {
+                const haystack = `${item.category} ${item.details} ${item.team}`.toLowerCase();
+                if (haystack.includes(q)) {
+                    matches.push({
+                        badge: "Repas & Boissons",
+                        badgeClass: "bg-emerald-100 text-emerald-700",
+                        title: item.category,
+                        subtitle: `Pôle : ${item.team}`,
+                        desc: item.details,
+                        action: () => { clearSearch(); switchTab('food'); }
+                    });
+                }
+            });
+
+            // Recherche dans les groupes de pred
+            predGroups.forEach(g => {
+                if (g.name.toLowerCase().includes(q)) {
+                    const colorName = g.colorIndex !== null ? colorPalette[g.colorIndex].name : "Non attribuée";
+                    matches.push({
+                        badge: "Groupe de pred",
+                        badgeClass: "bg-pink-100 text-pink-700",
+                        title: g.name,
+                        subtitle: `Couleur : ${colorName}`,
+                        desc: "Thème couleur par groupe de pred.",
+                        action: () => { clearSearch(); switchTab('entertainment'); }
+                    });
+                }
+            });
+
+            document.getElementById('searchCountLabel').textContent = `${matches.length} résultat${matches.length > 1 ? 's' : ''} trouvé${matches.length > 1 ? 's' : ''}`;
+            const grid = document.getElementById('searchResultsGrid');
+
+            if (matches.length === 0) {
+                grid.innerHTML = `<p class="text-sm text-slate-500 col-span-full py-4 text-center">Aucune information trouvée pour « ${query.trim()} ».</p>`;
+                return;
+            }
+
+            grid.innerHTML = matches.map((m, i) => `
+                <div onclick="window.__searchActions[${i}]()" class="p-4 rounded-xl border border-slate-200 hover:border-amber-400 bg-slate-50 hover:bg-amber-50/40 cursor-pointer transition">
+                    <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold ${m.badgeClass} mb-2">${m.badge}</span>
+                    <h4 class="font-bold text-sm text-slate-900">${m.title}</h4>
+                    <p class="text-xs font-semibold text-slate-600 mt-0.5">${m.subtitle}</p>
+                    <p class="text-xs text-slate-500 mt-1 line-clamp-2">${m.desc}</p>
+                </div>
+            `).join('');
+
+            window.__searchActions = matches.map(m => m.action);
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('globalSearch');
+            input.value = '';
+            handleGlobalSearch('');
+        }
+
+        // =========================================================================
+        // 5. MODALE D'ÉDITION D'ÉQUIPE & UTILITAIRES (TOAST, COPIE)
+        // =========================================================================
+
+        function openTeamModal(teamId) {
+            const team = teamsData.find(t => t.id === teamId);
+            if (!team) return;
+
+            document.getElementById('editTeamId').value = team.id;
+            document.getElementById('modalTeamTitle').textContent = `Équipe ${team.name}`;
+            document.getElementById('editTeamLead').value = team.lead;
+            document.getElementById('editTeamMembers').value = team.members.join(', ');
+            document.getElementById('editTeamInstructions').value = team.instructions;
+
+            document.getElementById('teamModal').classList.remove('hidden');
+        }
+
+        function closeTeamModal() {
+            document.getElementById('teamModal').classList.add('hidden');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2600);
+        }
+
+        function copySummary() {
+            const summaryText = [
+                "FÊTE DE L'ASSEMBLÉE — SAMEDI 23 JANVIER",
+                "• Horaires : 12h00 à 01h00",
+                "• État des lieux d'entrée : Samedi 9h00 | Sortie : Dimanche 8h00",
+                "• Déroulé : 12h Arrivée | 13h Prière (Nathan à conf.) & Repas | 15h Jeux (Jesse & Ronny) | 17h Café | 18h Danse (DJ Lionel, voir Junias) | Spectacle des petits à caler",
+                "• Prévisions : 20 chips + punch, 20 plats (x6 pers), 15 desserts, 20 packs eau, 40 jus, 10 vin rouge, 10 vin rosé.",
+                "• Média : Matthias | Déco : Noémie Ganancia | Alcool : Tony Rouland"
+            ].join("\n");
+
+            try {
+                const textarea = document.createElement('textarea');
+                textarea.value = summaryText;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showToast("Mémo copié dans le presse-papiers !");
+            } catch (err) {
+                showToast("Impossible de copier automatiquement.");
+            }
+        }
+
+        // =========================================================================
+        // 6. INITIALISATION DES ÉVÉNEMENTS AU CHARGEMENT
+        // =========================================================================
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Navigation par onglets
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+            });
+
+            // Recherche globale
+            const searchInput = document.getElementById('globalSearch');
+            searchInput.addEventListener('input', (e) => handleGlobalSearch(e.target.value));
+            document.getElementById('clearSearchBtn').addEventListener('click', clearSearch);
+            document.getElementById('closeSearchResults').addEventListener('click', clearSearch);
+
+            // Formulaire d'édition d'équipe
+            document.getElementById('teamEditForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const id = document.getElementById('editTeamId').value;
+                const team = teamsData.find(t => t.id === id);
+                if (!team) return;
+
+                const newLead = document.getElementById('editTeamLead').value.trim() || "À définir";
+                const newMembersRaw = document.getElementById('editTeamMembers').value;
+                const newMembers = newMembersRaw.split(',').map(s => s.trim()).filter(Boolean);
+                const newInstructions = document.getElementById('editTeamInstructions').value.trim();
+
+                team.lead = newLead;
+                team.members = newMembers;
+                team.instructions = newInstructions;
+                if (!newInstructions.toLowerCase().includes('à préciser')) {
+                    team.needsInstructions = false;
+                }
+
+                closeTeamModal();
+                renderTeams();
+                showToast(`Équipe ${team.name} mise à jour`);
+            });
+
+            // Fermer la modale en cliquant à l'extérieur
+            document.getElementById('teamModal').addEventListener('click', (e) => {
+                if (e.target.id === 'teamModal') closeTeamModal();
+            });
+
+            // Rendus initiaux
+            updateCountdown();
+            setInterval(updateCountdown, 60000);
+            renderSchedule();
+            renderTeams();
+            renderFood();
+            renderColorGroups();
+        });
+    </script>
+</body>
+</html>
