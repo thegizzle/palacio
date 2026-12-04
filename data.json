@@ -1,0 +1,156 @@
+{
+  "updatedAt": "2026-12-04T11:57:29.077Z",
+  "teams": [
+    {
+      "id": "deco",
+      "lead": "Noémie Ganancia",
+      "members": [
+        "Sabi",
+        "Tatiana",
+        "Victoria",
+        "Maryse",
+        "Audrey"
+      ],
+      "instructions": "Consignes détaillées à préciser pour le pôle Déco (et ustensiles).",
+      "needsInstructions": true
+    },
+    {
+      "id": "parking",
+      "lead": "À définir",
+      "members": [],
+      "instructions": "Monter une équipe dédiée pour vérifier les voitures toutes les heures. Disponibilité du parking à vérifier.",
+      "needsInstructions": false
+    },
+    {
+      "id": "securite",
+      "lead": "À définir",
+      "members": [
+        "Matthieu"
+      ],
+      "instructions": "Veiller à ce que les extérieurs et les portes de sortie (issues de secours) ne soient pas encombrés.",
+      "needsInstructions": false
+    },
+    {
+      "id": "menage",
+      "lead": "À définir",
+      "members": [
+        "Laura Picard",
+        "Jasmine Broby",
+        "grace"
+      ],
+      "instructions": "Acheter les produits ménagers et les sacs poubelle ; monter une équipe pour assurer le ménage pendant et après la fête.",
+      "needsInstructions": false
+    },
+    {
+      "id": "nourriture",
+      "lead": "À définir",
+      "members": [
+        "Victoria",
+        "Sabi"
+      ],
+      "instructions": "Consignes détaillées à préciser pour le service nourriture (apéritif + 20 plats pour 6 pers.).",
+      "needsInstructions": true
+    },
+    {
+      "id": "dessert",
+      "lead": "À définir",
+      "members": [
+        "Véronique Pierre"
+      ],
+      "instructions": "Gestion des 15 desserts et participation au service café/collation à 17h00.",
+      "needsInstructions": false
+    },
+    {
+      "id": "boissons",
+      "lead": "À définir",
+      "members": [
+        "Véronique Laussu"
+      ],
+      "instructions": "Consignes détaillées à préciser pour le pôle boissons (20 packs d'eau, 40 jus, 20 vins, punch, café).",
+      "needsInstructions": true
+    },
+    {
+      "id": "alcool",
+      "lead": "Tony Rouland",
+      "members": [
+        "Jean-Jacques",
+        "Arthur"
+      ],
+      "instructions": "Consignes détaillées à préciser pour le pôle Alcool et le suivi de la consommation.",
+      "needsInstructions": true
+    },
+    {
+      "id": "vestiaire",
+      "lead": "À définir",
+      "members": [],
+      "instructions": "Accueil et gestion des manteaux / effets personnels des participants. Équipe complète à constituer.",
+      "needsInstructions": false
+    },
+    {
+      "id": "media",
+      "lead": "Matthias",
+      "members": [],
+      "instructions": "Collecter les photos et vidéos existantes et en réaliser en amont jusqu'au jour de la fête.",
+      "needsInstructions": false
+    },
+    {
+      "id": "animation",
+      "lead": "Jesse, Ronny",
+      "members": [],
+      "instructions": "Consignes détaillées à préciser pour les jeux (Jeu « Image seconde », thème couleur, spectacle des petits).",
+      "needsInstructions": true
+    }
+  ],
+  "food": [
+    {
+      "id": "aperitif",
+      "ready": false
+    },
+    {
+      "id": "plats",
+      "ready": false
+    },
+    {
+      "id": "desserts",
+      "ready": false
+    },
+    {
+      "id": "softs",
+      "ready": false
+    },
+    {
+      "id": "vins",
+      "ready": false
+    }
+  ],
+  "groups": [
+    {
+      "id": "mont-dest",
+      "colorIndex": null
+    },
+    {
+      "id": "la-varenne",
+      "colorIndex": null
+    },
+    {
+      "id": "centre-ville",
+      "colorIndex": null
+    },
+    {
+      "id": "rive-charmante",
+      "colorIndex": null
+    },
+    {
+      "id": "les-coteaux",
+      "colorIndex": null
+    },
+    {
+      "id": "champ-sur-marne",
+      "colorIndex": null
+    },
+    {
+      "id": "gournay-sur-marne",
+      "colorIndex": null
+    }
+  ]
+}
