@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T17:44:40.502Z",
+  "updatedAt": "2026-12-07T18:14:40.038Z",
   "teams": [
     {
       "id": "deco",
@@ -49,7 +49,8 @@
         "Victoria",
         "Sabi",
         "Maryse",
-        "coraline"
+        "coraline",
+        "aurore"
       ],
       "instructions": "Consignes détaillées à préciser pour le service nourriture (apéritif + 20 plats pour 6 pers.).",
       "needsInstructions": true
