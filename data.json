@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T18:14:40.038Z",
+  "updatedAt": "2026-12-07T18:15:38.274Z",
   "teams": [
     {
       "id": "deco",
@@ -71,7 +71,8 @@
       "lead": "Junias",
       "members": [
         "Véronique Laussu",
-        "Noah"
+        "Noah",
+        "Thomas"
       ],
       "instructions": "Consignes détaillées à préciser pour le pôle boissons (20 packs d'eau, 40 jus, 20 vins, punch, café).",
       "needsInstructions": true
