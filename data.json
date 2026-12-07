@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T17:44:04.435Z",
+  "updatedAt": "2026-12-07T17:44:29.804Z",
   "teams": [
     {
       "id": "deco",
@@ -57,7 +57,9 @@
       "id": "dessert",
       "lead": "Rachelle",
       "members": [
-        "Véronique Pierre"
+        "Véronique Pierre",
+        "Mathilde",
+        "Cecile"
       ],
       "instructions": "Gestion des 15 desserts et participation au service café/collation à 17h00.",
       "needsInstructions": false
