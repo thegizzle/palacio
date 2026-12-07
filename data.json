@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T17:41:43.845Z",
+  "updatedAt": "2026-12-07T17:41:58.361Z",
   "teams": [
     {
       "id": "deco",
@@ -54,7 +54,7 @@
     },
     {
       "id": "dessert",
-      "lead": "À définir",
+      "lead": "Rachelle",
       "members": [
         "Véronique Pierre"
       ],
