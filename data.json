@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T11:57:29.077Z",
+  "updatedAt": "2026-12-07T17:41:43.845Z",
   "teams": [
     {
       "id": "deco",
@@ -23,9 +23,10 @@
     },
     {
       "id": "securite",
-      "lead": "À définir",
+      "lead": "Matthieu",
       "members": [
-        "Matthieu"
+        "Matthieu",
+        "yann"
       ],
       "instructions": "Veiller à ce que les extérieurs et les portes de sortie (issues de secours) ne soient pas encombrés.",
       "needsInstructions": false
