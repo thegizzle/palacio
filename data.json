@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T17:42:32.721Z",
+  "updatedAt": "2026-12-07T17:42:51.145Z",
   "teams": [
     {
       "id": "deco",
@@ -83,8 +83,11 @@
     },
     {
       "id": "vestiaire",
-      "lead": "À définir",
-      "members": [],
+      "lead": "Gràce",
+      "members": [
+        "sao",
+        "elsa"
+      ],
       "instructions": "Accueil et gestion des manteaux / effets personnels des participants. Équipe complète à constituer.",
       "needsInstructions": false
     },
