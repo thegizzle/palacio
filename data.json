@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T18:15:38.274Z",
+  "updatedAt": "2026-12-07T18:16:02.302Z",
   "teams": [
     {
       "id": "deco",
@@ -37,7 +37,8 @@
       "members": [
         "Laura Picard",
         "Jasmine Broby",
-        "grace"
+        "grace",
+        "Morgane"
       ],
       "instructions": "Acheter les produits ménagers et les sacs poubelle ; monter une équipe pour assurer le ménage pendant et après la fête.",
       "needsInstructions": false
